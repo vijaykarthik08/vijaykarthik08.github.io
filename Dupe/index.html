@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loading...</title>
+  <title>Preview</title>
   <style>
     * {
       margin: 0;
@@ -14,65 +14,48 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #000;
+      background: #000;
     }
-    /* Full-screen decoy image */
-    #decoy-img {
+    .fullscreen-media {
+      position: fixed;
+      inset: 0;
       width: 100vw;
       height: 100vh;
-      object-fit: cover; /* Use 'contain' if you don't want any cropping */
+      object-fit: cover; /* Change to 'contain' to prevent cropping */
       cursor: pointer;
-      display: block;
     }
-    /* Hidden full-screen video container */
-    #video-container {
+    #rick-video {
       display: none;
-      width: 100vw;
-      height: 100vh;
-    }
-    iframe, video {
-      width: 100%;
-      height: 100%;
-      border: none;
-      object-fit: cover;
+      cursor: default;
+      pointer-events: none; /* Prevents clicking to pause the video */
     }
   </style>
 </head>
 <body>
 
-  <!-- Replace the src below with your decoy image path or URL -->
-  <img id="decoy-img" src="your-image.jpg" alt="Click to view" />
+  <!-- Your decoy image -->
+  <img id="decoy-img" class="fullscreen-media" src="your-image.jpg" alt="" />
 
-  <div id="video-container"></div>
+  <!-- Your local MP4 file (preloaded silently so it starts instantly on click) -->
+  <video id="rick-video" class="fullscreen-media" src="rickroll.mp4" preload="auto" loop playsinline></video>
 
   <script>
-    const decoyImg = document.getElementById('decoy-img');
-    const videoContainer = document.getElementById('video-container');
+    const img = document.getElementById('decoy-img');
+    const video = document.getElementById('rick-video');
 
-    decoyImg.addEventListener('click', () => {
-      // Hide the image and show the video container
-      decoyImg.style.display = 'none';
-      videoContainer.style.display = 'block';
+    img.addEventListener('click', () => {
+      // Swap the image for the video
+      img.remove();
+      video.style.display = 'block';
+      video.play();
 
-      // Option A: Embedded YouTube player (stays in the browser tab, autoplay with sound works because user clicked)
-      videoContainer.innerHTML = `
-        <iframe 
-          src="https://youtube.com" 
-          allow="autoplay; fullscreen" 
-          allowfullscreen>
-        </iframe>
-      `;
-
-      /* 
-      // Option B: If you have a local rickroll.mp4 file and want zero YouTube branding:
-      // Comment out Option A above and uncomment the lines below:
-      videoContainer.innerHTML = `
-        <video src="rickroll.mp4" autoplay loop playsinline></video>
-      `;
-      */
+      // Optional: Also force the browser into true fullscreen mode
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
     });
   </script>
 
 </body>
-
-</html>
+<
+  /html>
